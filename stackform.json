@@ -1,0 +1,40 @@
+{
+  "kind": "template",
+  "template": {
+    "name": "Meteroid",
+    "description": "Open-source billing & subscription management platform with usage metering, invoicing, and revenue analytics. Deploys on ECS Fargate with RDS PostgreSQL, ClickHouse, and Redpanda.",
+    "cdkEntryPoint": "bin/app.ts",
+    "buildCommands": ["npm run build"],
+    "category": "Billing & Payments",
+    "estimatedDuration": "15-25 minutes",
+    "visibility": "PUBLIC",
+    "configSchema": {
+      "type": "object",
+      "properties": {
+        "instanceSize": {
+          "type": "string",
+          "title": "Instance Size",
+          "description": "Controls CPU/memory for all services and database tier. Small: ~$80-130/mo, Medium: ~$200-350/mo, Large: ~$550-850/mo.",
+          "enum": ["small", "medium", "large"]
+        },
+        "enableMultiOrg": {
+          "type": "boolean",
+          "title": "Multi-Organization Mode",
+          "description": "Enable tenant isolation for SaaS billing use cases."
+        },
+        "domainName": {
+          "type": "string",
+          "title": "Custom Domain",
+          "description": "Optional custom domain (e.g., billing.example.com). Must have a hosted zone in Route 53."
+        },
+        "certificateArn": {
+          "type": "string",
+          "title": "ACM Certificate ARN",
+          "description": "Required if using a custom domain. ARN of an ACM certificate covering the domain.",
+          "pattern": "^arn:aws:acm:[a-z0-9-]+:[0-9]+:certificate/.+$"
+        }
+      },
+      "required": ["instanceSize"]
+    }
+  }
+}
